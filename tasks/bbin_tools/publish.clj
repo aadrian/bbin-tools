@@ -141,13 +141,22 @@
     (when (some second results) (System/exit 1))
     (println "\npublishable as" (str platform "/" (:file-name info)) "->" (:cmd-name info))))
 
+(defn- run-tests
+  "Runs the tool's own `bb test` in its dir; exits on failure. No test task: warns and goes on."
+  [dir]
+  (if (contains? (:tasks (read-edn (fs/path dir "bb.edn"))) 'test)
+    (do (println "\nbb test in the tool's repo")
+        (let [{:keys [exit]} @(p/process {:dir (str dir) :inherit true} "bb" "test")]
+          (when-not (zero? exit) (die "\nnot published: bb test exit " exit))))
+    (println "\nwarning: no test task in the tool's bb.edn; publishing untested")))
+
 (defn publish [args]
   (let [[tool-dir platform] (parse-args args "publish")
         {:keys [dir src text file-name cmd-name] :as info} (tool-info tool-dir)
         results (check info platform)]
     (print-results results)
     (when (some second results) (die "\nnot published"))
-    (let [dirty (sh dir "git" "status" "--porcelain" "--" src)
+    (let [dirty (sh dir "git" "status" "--porcelain" "--" src "test")
           commit (sh dir "git" "rev-parse" "--short" "HEAD")
           elsewhere (->> (disj platforms platform) (map #(fs/path % file-name)) (filter fs/exists?))
           target (fs/path platform file-name)
@@ -155,9 +164,10 @@
           version (second (re-find #"\(def\s+(?:\^:\S+\s+)?version\s+\"([^\"]+)\"" text))]
       (cond
         (nil? commit) (die "\nnot published: " dir " is not a git repo with commits")
-        (seq dirty) (die "\nnot published: uncommitted changes in " (fs/relativize dir src))
+        (seq dirty) (die "\nnot published: uncommitted changes in the tool's repo:\n" dirty)
         (seq elsewhere) (die "\nnot published: already in " (str/join ", " (map str elsewhere))
                              "; move it with git mv first"))
+      (run-tests dir)
       (fs/create-dirs platform)
       (let [old (when (fs/exists? target) (slurp (str target)))]
         (fs/copy src target {:replace-existing true})
