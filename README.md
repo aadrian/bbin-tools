@@ -9,7 +9,24 @@ non-zero exit.
 
 ## Any platform
 
-None yet.
+### sdk-helper
+
+For the places where the [SDKMAN](https://sdkman.io) `sdk` client is awkward. Reads installed versions and
+the SDKMAN API; never installs, removes or switches anything.
+
+```
+bbin install https://raw.githubusercontent.com/aadrian/bbin-tools/master/any/sdk_helper.clj
+```
+
+```
+sdk-helper list            # every candidate on one line: id, default version, name, homepage
+sdk-helper list kot        # only candidates whose id or name contains "kot"
+sdk-helper list gradle     # the versions table of `sdk list gradle`, without a pager
+sdk-helper patch on        # `sdk list <candidate>` runs `sdk-helper list <candidate>`; `patch off` undoes it
+```
+
+`patch on` writes a hook into `$SDKMAN_DIR/ext/` (bash and zsh) and a flag file under `~/.config/sdk-helper/`;
+`patch uninstall` removes both. Needs SDKMAN, so Linux, macOS, or Windows via WSL, Cygwin or Git Bash.
 
 ## Linux
 
