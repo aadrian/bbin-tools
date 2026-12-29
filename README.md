@@ -60,10 +60,11 @@ without systemd) it refuses with exit 69 and names what is missing. `heavy --hel
 
 None yet.
 
-## Contributing
+## Related tools
 
-Each tool is developed in its own repo and copied here on release (`bb publish <tool-dir> <platform>`).
-Pull requests are welcome; they are ported back by hand.
+| Tool | What it does |
+|---|---|
+| [tmux-bash-completion](https://github.com/aadrian/tmux-bash-completion) | Bash completion for tmux, generated from tmux's own usage for every command and flag |
 
 ## License
 
