@@ -36,6 +36,8 @@ sdk-helper patch on        # `sdk list <candidate>` runs `sdk-helper list <candi
 `patch on` writes a hook into `$SDKMAN_DIR/ext/` (bash and zsh) and a flag file under `~/.config/sdk-helper/`;
 `patch uninstall` removes both. Needs SDKMAN, so Linux, macOS, or Windows via WSL, Cygwin or Git Bash.
 
+Details: [docs/sdk-helper.md](docs/sdk-helper.md).
+
 ## Linux
 
 ### heavy
@@ -56,6 +58,8 @@ heavy status
 Needs systemd (user instance), cgroup v2 and PSI (`/proc/pressure`). Elsewhere (macOS, WSL 1, containers
 without systemd) it refuses with exit 69 and names what is missing. `heavy --help` lists options and exit codes.
 
+Details: [docs/heavy.md](docs/heavy.md).
+
 ## macOS
 
 None yet.
@@ -65,6 +69,7 @@ None yet.
 | Tool | What it does |
 |---|---|
 | [tmux-bash-completion](https://github.com/aadrian/tmux-bash-completion) | Bash completion for tmux, generated from tmux's own usage for every command and flag |
+| [tmux-pair](https://github.com/aadrian/tmux-pair) | A shared, auditable shell for you and an AI agent: you watch every command, step in at any time, and keep a record of who ran what |
 
 ## License
 
