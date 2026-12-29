@@ -1,11 +1,19 @@
 # bbin-tools
 
 Single-file [babashka](https://babashka.org) scripts, installable with [bbin](https://github.com/babashka/bbin).
+
+| Tool | Version | Platform | What it does |
+|---|---|---|---|
+| [sdk-helper](#sdk-helper) | 0.1.0 | any (needs SDKMAN) | Short candidate list and pager-free versions table for SDKMAN |
+| [heavy](#heavy) | 0.1.0 | Linux | Runs heavy commands capped and low-priority, only when memory is free |
+
 Each tool is one file; install it by its raw URL. The command is named after the file (`foo_bar.clj` installs
 as `foo-bar`).
 
 Tools are grouped by platform. A `linux/` or `macos/` tool refuses on other platforms with a message and a
 non-zero exit.
+
+Changes per version: [CHANGELOG.md](CHANGELOG.md).
 
 ## Any platform
 
