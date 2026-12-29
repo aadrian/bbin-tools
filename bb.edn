@@ -1,0 +1,6 @@
+{:paths ["tasks"]
+ :tasks {:requires ([bbin-tools.publish :as publish])
+         publishable? {:doc "Check a tool's repo against the publishing rules: bb publishable? <tool-dir> <any|linux|macos>"
+                       :task (publish/publishable? *command-line-args*)}
+         publish {:doc "Check, then copy the tool's file into <platform>/: bb publish <tool-dir> <any|linux|macos>"
+                  :task (publish/publish *command-line-args*)}}}
