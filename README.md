@@ -1,8 +1,8 @@
 # bbin-tools
 
 Single-file [babashka](https://babashka.org) scripts, installable with [bbin](https://github.com/babashka/bbin).
-Each tool is one file; install it by its raw URL. The command is named after the file (`tmux_pair.clj` installs
-as `tmux-pair`).
+Each tool is one file; install it by its raw URL. The command is named after the file (`foo_bar.clj` installs
+as `foo-bar`).
 
 Tools are grouped by platform. A `linux/` or `macos/` tool refuses on other platforms with a message and a
 non-zero exit.
